@@ -24,10 +24,32 @@ string retorna_palavra_aleatoria(){
     return palavras[indicieAleatorio];
 }
 
+string retorna_palavra_mascara(string palavra, int tamanhoPalavra){
+    int i = 0;
+    string palavraMascara; 
+
+    // Adiciona uma mascara para ocultar a palavra escolhida
+    while(i < tamanhoPalavra) {
+        palavraMascara += "_";
+        i++;
+    }
+
+    return palavraMascara;
+
+}
+
 
 void jogar_sozinho(){
     string palavra = retorna_palavra_aleatoria();
-    cout << "A palavra secreta é: " << palavra;
+
+    // Tamanho da palavra
+    int tamanhoPalavra = palavra.size();
+
+    string palavraMascara = retorna_palavra_mascara(palavra, tamanhoPalavra);
+
+    cout << "A palavra secreta é: " << palavra << " Tamanho: " << tamanhoPalavra;
+    cout << " Mascara: " << palavraMascara;
+
 }
 
 void menu_inicial(){
