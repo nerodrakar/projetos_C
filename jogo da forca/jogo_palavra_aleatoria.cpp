@@ -53,7 +53,7 @@ void exibeStatus(string palavraMascara, string letrasArriscadas, int tamanhoPala
     }
 }
 
-void jogar_sozinho(){
+int jogar_sozinho(){
     string palavra = retorna_palavra_aleatoria();
 
     // Tamanho da palavra
@@ -62,10 +62,10 @@ void jogar_sozinho(){
     string palavraMascara = retorna_palavra_mascara(palavra, tamanhoPalavra);
 
     // Variáveis Gerais
-    int tentativas = 0, maximoTentativa = 5; 
+    int tentativas = 0, maximoTentativa = 5, opcao; 
     char letra;
     string letrasArriscadas, palavraArriscada;
-    string mensagem = ""; 
+    string mensagem = "\nJogo iniciado."; 
     bool letraJaDigitada = false, letraAcertada = false;
 
     // Laço para rodar o jogo enquanto tiver tentativas
@@ -129,9 +129,20 @@ void jogar_sozinho(){
     if(palavra == palavraMascara){
         limpaTela();
         cout << "\nParabéns, você venceu!!";
+        cout << "\nDeseja reiniciar(1 - sim, 2 - não)? ";
+        cin >> opcao;
+        if(opcao == 1){
+            return opcao;
+        } else{
+            cout << "\nAté mais.";
+        }
     } else {
         limpaTela();
         cout << "\nPerdeu!!";
+        cout << "\nDeseja reiniciar(1 - sim, 2 - não)? ";
+        cin >> opcao;
+
+        return opcao;
     }
 }
 
@@ -155,8 +166,9 @@ void menu_inicial(){
         {
         case 1:
             // Inicia o jogo
-            cout << "Jogo iniciado.";
-            jogar_sozinho();
+            if(jogar_sozinho() == 1){
+                menu_inicial();
+            }
             break;
         case 2:
             cout << "Informações do jogo.";
