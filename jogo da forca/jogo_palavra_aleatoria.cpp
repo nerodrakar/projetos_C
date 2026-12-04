@@ -64,7 +64,7 @@ void jogar_sozinho(){
     // Variáveis Gerais
     int tentativas = 0, maximoTentativa = 5; 
     char letra;
-    string letrasArriscadas;
+    string letrasArriscadas, palavraArriscada;
     string mensagem = ""; 
     bool letraJaDigitada = false, letraAcertada = false;
 
@@ -73,8 +73,19 @@ void jogar_sozinho(){
 
         exibeStatus(palavraMascara, letrasArriscadas, tamanhoPalavra, maximoTentativa - tentativas, mensagem);
 
-        cout << "\nDigite uma letra: ";
+        cout << "\nDigite uma letra (ou digite 1 para arriscar a palavra): ";
         cin >> letra;
+
+        // Se digitar 1, deixa o usuário arriscar a palavra inteira
+        if(letra == '1'){
+            cout << "\nDigite a palavra inteira: ";
+            cin >> palavraArriscada; 
+            if(palavraArriscada == palavra){
+                palavraMascara = palavraArriscada;
+            } else {
+                tentativas = maximoTentativa;
+            }
+        }
 
         // Verifica se a letra informada pelo usuário já foi digitada
         for(int i = 0; i < tentativas; i++){
