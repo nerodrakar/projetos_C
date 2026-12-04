@@ -53,8 +53,18 @@ void exibeStatus(string palavraMascara, string letrasArriscadas, int tamanhoPala
     }
 }
 
-int jogar_sozinho(){
-    string palavra = retorna_palavra_aleatoria();
+int jogar(int numJogadores){
+
+    string palavra; 
+
+    // Conferir o numero de jogadores 
+    if(numJogadores == 1) {
+        string palavra = retorna_palavra_aleatoria();
+    } else {
+        cout << "\nDigite uma palavra: ";
+        cin >> palavra;
+    }
+    
 
     // Tamanho da palavra
     int tamanhoPalavra = palavra.size();
@@ -154,9 +164,10 @@ void menu_inicial(){
     while(opcao < 1 || opcao > 3){
 
         cout << "Bem vindo ao jogo";
-        cout << "\n1 - Jogar";
-        cout << "\n2 - Sobre";
-        cout << "\n3 - Sair";
+        cout << "\n1 - Jogar Sozinho";
+        cout << "\n2 - Jogar em Dupla";
+        cout << "\n3 - Sobre";
+        cout << "\n4 - Sair";
         cout << "\nEscolha uma opção e tecle ENTER: ";
         
         cin >> opcao;
@@ -166,14 +177,34 @@ void menu_inicial(){
         {
         case 1:
             // Inicia o jogo
-            if(jogar_sozinho() == 1){
+            if(jogar(1) == 1){
                 menu_inicial();
             }
             break;
+
         case 2:
-            cout << "Informações do jogo.";
+            // Inicia o jogo
+            if(jogar(2) == 1){
+                menu_inicial();
+            }
             break;
+
         case 3:
+            limpaTela();
+            cout << "Joguinho desenvolvido em C++, por Nerodrakar em 2026";
+            cout << "\n1 - Voltar";
+            cout << "\n2 - Sair";
+            cout << "\nEscolha uma opção e tecle ENTER: ";
+
+            cin >> opcao;
+
+            if(opcao == 1){
+                menu_inicial();
+            } else{
+                break;
+            }
+
+        case 4:
             cout << "Até mais.";
             break;    
         }
