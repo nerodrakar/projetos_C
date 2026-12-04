@@ -39,12 +39,18 @@ string retorna_palavra_mascara(string palavra, int tamanhoPalavra){
 }
 
 
-void exibeStatus(string palavraMascara, int tamanhoPalavra, int tentativasRestantes){
+void exibeStatus(string palavraMascara, string letrasArriscadas, int tamanhoPalavra, int tentativasRestantes, string mensagem){
     // Exibe o status atual do jogo
     //cout << "A palavra secreta é: " << palavra << " Tamanho: " << tamanhoPalavra;
-    cout << "Palavra: " << palavraMascara << " Tamanho: " << tamanhoPalavra;
+    cout << mensagem;
+    cout << "\nPalavra: " << palavraMascara << " Tamanho: " << tamanhoPalavra;
     cout << "\nTentativas restantes: " << tentativasRestantes;
-        
+
+    // Exibe todas as letras informadas pelo jogador
+    cout << "\nLetras arriscadas: ";
+    for(int i = 0; i < letrasArriscadas.size(); i++) {
+        cout << letrasArriscadas[i] << ", ";
+    }
 }
 
 void jogar_sozinho(){
@@ -58,27 +64,55 @@ void jogar_sozinho(){
     // Variáveis Gerais
     int tentativas = 0, maximoTentativa = 5; 
     char letra;
+    string letrasArriscadas;
+    string mensagem = ""; 
+    bool letraJaDigitada = false, letraAcertada = false;
 
     // Laço para rodar o jogo enquanto tiver tentativas
     while(palavra != palavraMascara && maximoTentativa - tentativas > 0){
-        limpaTela();
 
-        exibeStatus(palavraMascara, tamanhoPalavra, maximoTentativa - tentativas);
+        exibeStatus(palavraMascara, letrasArriscadas, tamanhoPalavra, maximoTentativa - tentativas, mensagem);
 
         cout << "\nDigite uma letra: ";
         cin >> letra;
 
-        // Percorre a palavra real
-        for(int i = 0; i < tamanhoPalavra; i++){
-            // Se a letra existir muda a palavraMascara
-            if(palavra[i] == letra){
-                // Faz a letra aparecer na mascara
-                palavraMascara[i] = palavra[i];
+        // Verifica se a letra informada pelo usuário já foi digitada
+        for(int i = 0; i < tentativas; i++){
+            if(letrasArriscadas[i] == letra){
+                mensagem = "\nEssa letra já foi digitada!";
+                letraJaDigitada = true;
             }
         }
 
-        // Conta o numero de tentativas realizadas 
-        tentativas++;
+        // Adicione no vetor somente se a letra for nova 
+        if(letraJaDigitada == false){
+            letrasArriscadas += letra;       
+            
+            // Percorre a palavra real
+            for(int i = 0; i < tamanhoPalavra; i++){
+                // Se a letra existir muda a palavraMascara
+                if(palavra[i] == letra){
+                    // Faz a letra aparecer na mascara
+                    palavraMascara[i] = palavra[i];
+
+                    letraAcertada = true;
+                } 
+            }
+
+            // Exibe mensagens de acertou/erro para o usuário 
+            if(letraAcertada == false){
+                mensagem = "\nVocê errou uma letra!";
+            } else {
+                mensagem = "\nVocê acertou uma letra!";
+            }
+
+            // Conta o numero de tentativas realizadas 
+            tentativas++;
+            }
+
+            // Reiniciar axiliares 
+            letraJaDigitada = false;
+            letraAcertada = false;
     }
 
     if(palavra == palavraMascara){
