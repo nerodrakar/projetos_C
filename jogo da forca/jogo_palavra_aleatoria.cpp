@@ -89,7 +89,7 @@ int jogar_sozinho(){
 
         // Verifica se a letra informada pelo usuário já foi digitada
         for(int i = 0; i < tentativas; i++){
-            if(letrasArriscadas[i] == letra){
+            if(letrasArriscadas[i] == tolower(letra)){
                 mensagem = "\nEssa letra já foi digitada!";
                 letraJaDigitada = true;
             }
@@ -97,12 +97,12 @@ int jogar_sozinho(){
 
         // Adicione no vetor somente se a letra for nova 
         if(letraJaDigitada == false){
-            letrasArriscadas += letra;       
+            letrasArriscadas += tolower(letra);       
             
             // Percorre a palavra real
             for(int i = 0; i < tamanhoPalavra; i++){
                 // Se a letra existir muda a palavraMascara
-                if(palavra[i] == letra){
+                if(palavra[i] == tolower(letra)){
                     // Faz a letra aparecer na mascara
                     palavraMascara[i] = palavra[i];
 
