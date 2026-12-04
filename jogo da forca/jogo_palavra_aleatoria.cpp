@@ -39,6 +39,14 @@ string retorna_palavra_mascara(string palavra, int tamanhoPalavra){
 }
 
 
+void exibeStatus(string palavraMascara, int tamanhoPalavra, int tentativasRestantes){
+    // Exibe o status atual do jogo
+    //cout << "A palavra secreta é: " << palavra << " Tamanho: " << tamanhoPalavra;
+    cout << "Palavra: " << palavraMascara << " Tamanho: " << tamanhoPalavra;
+    cout << "\nTentativas restantes: " << tentativasRestantes;
+        
+}
+
 void jogar_sozinho(){
     string palavra = retorna_palavra_aleatoria();
 
@@ -47,9 +55,21 @@ void jogar_sozinho(){
 
     string palavraMascara = retorna_palavra_mascara(palavra, tamanhoPalavra);
 
-    cout << "A palavra secreta é: " << palavra << " Tamanho: " << tamanhoPalavra;
-    cout << " Mascara: " << palavraMascara;
+    int tentativas = 0, maximoTentativa = 5; 
+    char letra;
 
+    // Laço para rodar o jogo enquanto tiver tentativas
+    while(maximoTentativa - tentativas > 0){
+        limpaTela();
+
+        exibeStatus(palavraMascara, tamanhoPalavra, maximoTentativa - tentativas);
+
+        cout << "\nDigite uma letra: ";
+        cin >> letra;
+
+        // Conta o numero de tentativas realizadas 
+        tentativas++;
+    }
 }
 
 void menu_inicial(){
@@ -72,14 +92,14 @@ void menu_inicial(){
         {
         case 1:
             // Inicia o jogo
-            cout << "Jogo iniciado. \n";
+            cout << "Jogo iniciado.";
             jogar_sozinho();
             break;
         case 2:
-            cout << "Informações do jogo. \n";
+            cout << "Informações do jogo.";
             break;
         case 3:
-            cout << "Até mais.\n";
+            cout << "Até mais.";
             break;    
         }
     }
