@@ -15,7 +15,7 @@ void limpaTela(){
 
 string retorna_palavra_aleatoria(){
     // Vetor com palavras disponíveis
-    string palavras[3] = {"Abacaxi", "Manga", "Morango"};
+    string palavras[3] = {"abacaxi", "manga", "morango"};
 
     // Indicie gerado pelo intervalo: [0, 1, 2]
     int indicieAleatorio = rand() % 3;
@@ -55,11 +55,12 @@ void jogar_sozinho(){
 
     string palavraMascara = retorna_palavra_mascara(palavra, tamanhoPalavra);
 
+    // Variáveis Gerais
     int tentativas = 0, maximoTentativa = 5; 
     char letra;
 
     // Laço para rodar o jogo enquanto tiver tentativas
-    while(maximoTentativa - tentativas > 0){
+    while(palavra != palavraMascara && maximoTentativa - tentativas > 0){
         limpaTela();
 
         exibeStatus(palavraMascara, tamanhoPalavra, maximoTentativa - tentativas);
@@ -67,8 +68,25 @@ void jogar_sozinho(){
         cout << "\nDigite uma letra: ";
         cin >> letra;
 
+        // Percorre a palavra real
+        for(int i = 0; i < tamanhoPalavra; i++){
+            // Se a letra existir muda a palavraMascara
+            if(palavra[i] == letra){
+                // Faz a letra aparecer na mascara
+                palavraMascara[i] = palavra[i];
+            }
+        }
+
         // Conta o numero de tentativas realizadas 
         tentativas++;
+    }
+
+    if(palavra == palavraMascara){
+        limpaTela();
+        cout << "\nParabéns, você venceu!!";
+    } else {
+        limpaTela();
+        cout << "\nPerdeu!!";
     }
 }
 
