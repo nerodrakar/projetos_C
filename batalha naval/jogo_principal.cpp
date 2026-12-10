@@ -16,6 +16,37 @@ void limpaTela(){
 }
 
 
+// Inicializando o tabuleiro do jogo de batalha naval
+void inicia_tabuleiro(char tabuleiro[10][10]){
+    // Populando a matriz com água, representado como "A"
+    for(int linha = 0; linha < 10; linha++){
+        for(int coluna = 0; coluna < 10; coluna++){
+            tabuleiro[linha][coluna] = 'A';
+        }
+    }
+}
+
+
+// Imprimindo o tabuleiro
+void exibe_tabuleiro(char tabuleiro[10][10]){
+    for(int linha = 0; linha < 10; linha++){
+        for(int coluna = 0; coluna < 10; coluna++){
+            cout << " " << tabuleiro[linha][coluna];
+        }
+        cout << "\n";
+    }
+}
+
+// Função principal do jogo
+void jogo(){
+    char tabuleiro[10][10];
+
+    inicia_tabuleiro(tabuleiro);
+    exibe_tabuleiro(tabuleiro);
+
+}
+
+
 void menuInicial(){
     // Opcção escolhida pelo usuário
     int opcao = 0;
@@ -32,7 +63,8 @@ void menuInicial(){
 
         switch(opcao){
             case 1:
-                cout << "Jogo Iniciado.";
+                cout << "Jogo Iniciado.\n";
+                jogo();
                 break;
             case 2:
                 cout << "Info do Jogo";
