@@ -3,6 +3,7 @@
 #include <string>
 #include <iostream>
 #include <clocale>
+#include <time.h>
 
 using namespace std;
 
@@ -21,7 +22,7 @@ void inicia_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
     // Populando a matriz com água, representado como "A"
     for(int linha = 0; linha < 10; linha++){
         for(int coluna = 0; coluna < 10; coluna++){
-            tabuleiro[linha][coluna] = 'A';
+            tabuleiro[linha][coluna] = '~';
             mascara[linha][coluna] = '*';
         }
     }
@@ -32,14 +33,39 @@ void inicia_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
 void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
     for(int linha = 0; linha < 10; linha++){
         for(int coluna = 0; coluna < 10; coluna++){
-            //cout << " " << tabuleiro[linha][coluna];
             cout << " " << mascara[linha][coluna];
         }
         cout << "\n";
     }
 
+    for(int linha = 0; linha < 10; linha++){
+        for(int coluna = 0; coluna < 10; coluna++){
+            cout << " " << tabuleiro[linha][coluna];
+        }
+        cout << "\n";
+    }
     // 
 }
+
+
+// Função para posicionar barcos de forma aleatória no tabuleiro
+void possiciona_barcos(char tabuleiro[10][10]){
+    int quantidade = 10, quantidadePosicionada = 0;
+
+    // Enquanto o numero de barcos não for igual a quantidade informada o loop continua
+    while (quantidadePosicionada < quantidade){
+        int linhaAleatoria= rand() % 10;    // Gera um numero aleatórioa de 0 a 9
+        int colunaAleatoria = rand() % 10;
+
+        if(tabuleiro[linhaAleatoria][colunaAleatoria] == '~'){
+            // Posicioana os barcos aleatóriamente
+            tabuleiro[linhaAleatoria][colunaAleatoria] = 'P';
+            quantidadePosicionada++;    // Aumenta a quantidade de barcos posicionadas
+        }       
+    }
+    
+}
+
 
 // Função principal do jogo
 void jogo(){
@@ -48,6 +74,9 @@ void jogo(){
     int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
 
     inicia_tabuleiro(tabuleiro, mascara);
+
+    //Posiciona barcos aleatoriamente
+    possiciona_barcos(tabuleiro);
 
     while (estadoDeJogo == 1){
 
@@ -100,6 +129,7 @@ void menuInicial(){
 
 int main(){
     setlocale(LC_ALL, ".UTF8");
+    srand((unsigned)time(NULL));   // Gerador de numeros aleatórios
 
     menuInicial();
 
