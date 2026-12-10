@@ -17,33 +17,54 @@ void limpaTela(){
 
 
 // Inicializando o tabuleiro do jogo de batalha naval
-void inicia_tabuleiro(char tabuleiro[10][10]){
+void inicia_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
     // Populando a matriz com água, representado como "A"
     for(int linha = 0; linha < 10; linha++){
         for(int coluna = 0; coluna < 10; coluna++){
             tabuleiro[linha][coluna] = 'A';
+            mascara[linha][coluna] = '*';
         }
     }
 }
 
 
 // Imprimindo o tabuleiro
-void exibe_tabuleiro(char tabuleiro[10][10]){
+void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
     for(int linha = 0; linha < 10; linha++){
         for(int coluna = 0; coluna < 10; coluna++){
-            cout << " " << tabuleiro[linha][coluna];
+            //cout << " " << tabuleiro[linha][coluna];
+            cout << " " << mascara[linha][coluna];
         }
         cout << "\n";
     }
+
+    // 
 }
 
 // Função principal do jogo
 void jogo(){
-    char tabuleiro[10][10];
+    char tabuleiro[10][10], mascara[10][10];
+    int linhaJogada, colunaJogada;
+    int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
 
-    inicia_tabuleiro(tabuleiro);
-    exibe_tabuleiro(tabuleiro);
+    inicia_tabuleiro(tabuleiro, mascara);
 
+    while (estadoDeJogo == 1){
+
+        limpaTela();
+
+        exibe_tabuleiro(tabuleiro, mascara);
+
+        cout << "\nDigite uma linha: ";
+        cin >> linhaJogada;
+
+        cout << "\nDigite uma coluna: ";
+        cin >> colunaJogada;    
+        
+        // Revela o que está no tabuleiro
+        mascara[linhaJogada][colunaJogada] = tabuleiro[linhaJogada][colunaJogada];
+    }
+    
 }
 
 
