@@ -7,6 +7,9 @@
 
 using namespace std;
 
+// Cabeçalho de funções
+void menuInicial();
+
 
 void limpaTela(){
     #ifdef _WIN32
@@ -30,21 +33,33 @@ void inicia_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
 
 
 // Imprimindo o tabuleiro
-void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
+void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10], bool mostraGabarito){
+    // Mapa indicador de colunas
+    for(int i = 0; i < 10; i++){
+        if(i == 0){
+            cout << "    ";       
+        }
+        cout << " " << i;  
+    }
+
+    cout << '\n';
+
     for(int linha = 0; linha < 10; linha++){
+        cout << linha << " - ";
         for(int coluna = 0; coluna < 10; coluna++){
             cout << " " << mascara[linha][coluna];
         }
         cout << "\n";
     }
 
-    for(int linha = 0; linha < 10; linha++){
-        for(int coluna = 0; coluna < 10; coluna++){
-            cout << " " << tabuleiro[linha][coluna];
-        }
-        cout << "\n";
+    if (mostraGabarito == true){
+        for(int linha = 0; linha < 10; linha++){
+            for(int coluna = 0; coluna < 10; coluna++){
+                cout << " " << tabuleiro[linha][coluna];
+            }
+            cout << "\n";
     }
-    // 
+    }
 }
 
 
@@ -86,12 +101,14 @@ void verifica_tiro(char tabuleiro[10][10], int linhaJogada, int colunaJogada, in
 
 
 // Função principal do jogo
-void jogo(){
+void jogo(string nomeJogador){
     char tabuleiro[10][10], mascara[10][10];
     int linhaJogada, colunaJogada;
     int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
     int pontos = 0;
     int tentativas = 0, maxTentativas = 5;
+    int opcao;    // Opção de fim de jogo
+    bool mostraGabarito = false;
     string mensagem = "Bem vindo ao jogo!";
 
     inicia_tabuleiro(tabuleiro, mascara);
@@ -103,15 +120,15 @@ void jogo(){
 
         limpaTela();
 
-        exibe_tabuleiro(tabuleiro, mascara);
+        exibe_tabuleiro(tabuleiro, mascara, mostraGabarito);
 
         cout << "\nPontuação: " << pontos << ", Tentativas restantes: " << maxTentativas - tentativas;
         cout << "\n" << mensagem;
 
-        cout << "\nDigite uma linha: ";
+        cout << "\n" << nomeJogador << ", digite uma linha: ";
         cin >> linhaJogada;
 
-        cout << "\nDigite uma coluna: ";
+        cout << "\n" << nomeJogador << ", digite uma coluna: ";
         cin >> colunaJogada;    
 
         // Verifica se o jogador acertou e adiciona sua pontuação
@@ -124,12 +141,29 @@ void jogo(){
         tentativas++;
     }
     cout << "\nFim de jogo!";
+    cout << "\n1 - Tentar de novo.";
+    cout << "\n2 - Ir para o menu.";
+    cout << "\n3 - Sair.";
+    cout << "\nEscolha uma opção e tecle ENTER: ";
+    cin >> opcao;
+
+    switch (opcao){
+    case 1:
+        jogo(nomeJogador);
+        break;
+    case 2:
+        menuInicial();
+        break;    
+    default:
+        break;
+    }
 }
 
 
 void menuInicial(){
     // Opcção escolhida pelo usuário
     int opcao = 0;
+    string nomeJogador;
 
     // Enquanto o jogador não digita uma opção valida o menu será mostrado novamente
     while (opcao < 1 || opcao > 3){
@@ -144,7 +178,9 @@ void menuInicial(){
         switch(opcao){
             case 1:
                 cout << "Jogo Iniciado.\n";
-                jogo();
+                cout << "Qual o seu nome? ";
+                cin >> nomeJogador;                
+                jogo(nomeJogador);
                 break;
             case 2:
                 cout << "Info do Jogo";
