@@ -91,6 +91,7 @@ void jogo(){
     int linhaJogada, colunaJogada;
     int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
     int pontos = 0;
+    int tentativas = 0, maxTentativas = 5;
     string mensagem = "Bem vindo ao jogo!";
 
     inicia_tabuleiro(tabuleiro, mascara);
@@ -98,13 +99,13 @@ void jogo(){
     //Posiciona barcos aleatoriamente
     possiciona_barcos(tabuleiro);
 
-    while (estadoDeJogo == 1){
+    while (tentativas < maxTentativas){
 
         limpaTela();
 
         exibe_tabuleiro(tabuleiro, mascara);
 
-        cout << "\nPontuação: " << pontos;
+        cout << "\nPontuação: " << pontos << ", Tentativas restantes: " << maxTentativas - tentativas;
         cout << "\n" << mensagem;
 
         cout << "\nDigite uma linha: ";
@@ -118,8 +119,11 @@ void jogo(){
         
         // Revela o que está no tabuleiro
         mascara[linhaJogada][colunaJogada] = tabuleiro[linhaJogada][colunaJogada];
+
+        // 
+        tentativas++;
     }
-    
+    cout << "\nFim de jogo!";
 }
 
 
