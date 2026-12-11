@@ -67,11 +67,31 @@ void possiciona_barcos(char tabuleiro[10][10]){
 }
 
 
+void verifica_tiro(char tabuleiro[10][10], int linhaJogada, int colunaJogada, int *pontos, string *mensagem){
+        // Verifica se o jogador acertou um barco e adiciona seus pontos
+        switch (tabuleiro[linhaJogada][colunaJogada]){
+        case 'P':
+            *pontos = *pontos + 10;    // Atualiza o ponteiro com a pontuação
+            *mensagem = "Você acertou um barco pequeno! (10 pts)";
+            break;
+        
+        case '~':
+            *mensagem = "Você acertou a água!";
+            break;
+                   
+        default:
+            break;
+        }
+}
+
+
 // Função principal do jogo
 void jogo(){
     char tabuleiro[10][10], mascara[10][10];
     int linhaJogada, colunaJogada;
     int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
+    int pontos = 0;
+    string mensagem = "Bem vindo ao jogo!";
 
     inicia_tabuleiro(tabuleiro, mascara);
 
@@ -84,11 +104,17 @@ void jogo(){
 
         exibe_tabuleiro(tabuleiro, mascara);
 
+        cout << "\nPontuação: " << pontos;
+        cout << "\n" << mensagem;
+
         cout << "\nDigite uma linha: ";
         cin >> linhaJogada;
 
         cout << "\nDigite uma coluna: ";
         cin >> colunaJogada;    
+
+        // Verifica se o jogador acertou e adiciona sua pontuação
+        verifica_tiro(tabuleiro, linhaJogada, colunaJogada, &pontos, &mensagem);
         
         // Revela o que está no tabuleiro
         mascara[linhaJogada][colunaJogada] = tabuleiro[linhaJogada][colunaJogada];
