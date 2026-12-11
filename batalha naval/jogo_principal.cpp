@@ -34,6 +34,11 @@ void inicia_tabuleiro(char tabuleiro[10][10], char mascara[10][10]){
 
 // Imprimindo o tabuleiro
 void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10], bool mostraGabarito){
+    
+    char blue[] = { 0x1b, '[', '3', '4', 'm', '\0' };
+    char green[] = { 0x1b, '[', '3', '2', 'm', '\0' };
+    char normal[] = { 0x1b, '[', '0', 'm', '\0' };
+
     // Mapa indicador de colunas
     for(int i = 0; i < 10; i++){
         if(i == 0){
@@ -47,7 +52,17 @@ void exibe_tabuleiro(char tabuleiro[10][10], char mascara[10][10], bool mostraGa
     for(int linha = 0; linha < 10; linha++){
         cout << linha << " - ";
         for(int coluna = 0; coluna < 10; coluna++){
-            cout << " " << mascara[linha][coluna];
+            switch (mascara[linha][coluna]){
+            case '~':
+                cout << blue << " " << mascara[linha][coluna] << normal;
+                break;
+            case 'P':
+                cout << green << " " << mascara[linha][coluna] << normal;
+                break;
+            default:
+                cout << " " << mascara[linha][coluna];
+                break;
+            }
         }
         cout << "\n";
     }
@@ -103,7 +118,7 @@ void verifica_tiro(char tabuleiro[10][10], int linhaJogada, int colunaJogada, in
 // Função principal do jogo
 void jogo(string nomeJogador){
     char tabuleiro[10][10], mascara[10][10];
-    int linhaJogada, colunaJogada;
+    int linhaJogada = -1, colunaJogada = -1;
     int estadoDeJogo = 1;    // 1 = jogo acontecendo, 0 = fim de jogo
     int pontos = 0;
     int tentativas = 0, maxTentativas = 5;
@@ -125,11 +140,15 @@ void jogo(string nomeJogador){
         cout << "\nPontuação: " << pontos << ", Tentativas restantes: " << maxTentativas - tentativas;
         cout << "\n" << mensagem;
 
-        cout << "\n" << nomeJogador << ", digite uma linha: ";
-        cin >> linhaJogada;
+        // Verificação de dados 
+        while ((linhaJogada < 0 || colunaJogada < 0) || (linhaJogada > 9 || colunaJogada > 9)){
+            cout << "\n" << nomeJogador << ", digite uma linha: ";
+            cin >> linhaJogada;
 
-        cout << "\n" << nomeJogador << ", digite uma coluna: ";
-        cin >> colunaJogada;    
+            cout << "\n" << nomeJogador << ", digite uma coluna: ";
+            cin >> colunaJogada;  
+        }
+         
 
         // Verifica se o jogador acertou e adiciona sua pontuação
         verifica_tiro(tabuleiro, linhaJogada, colunaJogada, &pontos, &mensagem);
