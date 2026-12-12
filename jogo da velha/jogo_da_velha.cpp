@@ -38,6 +38,47 @@ void exibeTabuleiro(char tabuleiro[3][3]){
 }
 
 
+// Verifica a vitória de um dos jogadores: 0 - nada aconteceu, 1 - X venceu, 2 - O venceu
+int confereTabuleiro(char tabuleiro[3][3]){
+    // Confere as linhas
+    for(int linha = 0; linha < 3; linha++){
+        if(tabuleiro[linha][0] == 'X' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
+            return 1;
+        } else if(tabuleiro[linha][0] == 'O' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
+            return 2;
+        }
+    }
+
+        // Confere as colunas
+    for(int coluna = 0; coluna < 3; coluna++){
+        if(tabuleiro[0][coluna] == 'X' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
+            return 1;
+        } else if(tabuleiro[0][coluna] == 'O' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
+            return 2;
+        }
+    }    
+    
+    // Confere a diagonal principal 
+    if(tabuleiro[0][0] != '-' && tabuleiro[0][0] == tabuleiro[1][1] && tabuleiro[1][1] == tabuleiro[2][2]){
+        if(tabuleiro[0][0] == 'X'){
+            return 1;
+        } else {
+            return 2;
+        }
+    }
+
+    // Confere a diagonal secundaria 
+    if(tabuleiro[2][0] != '-' && tabuleiro[2][0] == tabuleiro[1][1] && tabuleiro[1][1] == tabuleiro[2][0]){
+        if(tabuleiro[0][2] == 'X'){
+            return 1;
+        } else {
+            return 2;
+        }
+    }
+
+    return 0;
+}
+
 void jogo(){
     // Variáveis gerais 
     char tabuleiro[3][3];    // Tabuleiro do jogo
@@ -68,35 +109,23 @@ void jogo(){
             turnoJogador = 1;
         }
 
-        // Verifica a vitória de um dos jogadores 
-        // Confere as linhas
-        for(int linha = 0; linha < 3; linha++){
-            if(tabuleiro[linha][0] == 'X' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
-                estadoDeJogo = 0;
-                cout << "\nJogador X venceu!";
-            } else if(tabuleiro[linha][0] == 'O' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
-                estadoDeJogo = 0;
-                cout << "\nJogador O venceu!";
-            }
+        // Verifica se o jogo acabou
+        if(confereTabuleiro(tabuleiro) == 1){
+            cout << "\nO jogador X venceu!";
+            estadoDeJogo = 0;
+        } else if(confereTabuleiro(tabuleiro) == 2){
+            cout << "\nO jogador O venceu!";
+            estadoDeJogo = 0;            
         }
 
-         // Confere as colunas
-        for(int coluna = 0; coluna < 3; coluna++){
-            if(tabuleiro[0][coluna] == 'X' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
-                estadoDeJogo = 0;
-                cout << "\nJogador X venceu!";
-            } else if(tabuleiro[0][coluna] == 'O' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
-                estadoDeJogo = 0;
-                cout << "\nJogador O venceu!";
-            }
-        }       
         // Aumenta uma rodada 
         rodada++;
               
     }
-
+    cout << " Fim de jogo.";
+    cout << "\n";
     exibeTabuleiro(tabuleiro);
-    cout << "\nFim de jogo!";
+
 
 }
 
