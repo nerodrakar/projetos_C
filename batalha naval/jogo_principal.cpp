@@ -203,6 +203,7 @@ void menuInicial(){
                 break;
             case 2:
                 cout << "Info do Jogo";
+                cout << "Jogo criado por Nerodrakar em 08/12/26";
                 break;
             case 3:
                 cout << "Até mais.";
