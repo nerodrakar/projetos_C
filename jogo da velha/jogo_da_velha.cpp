@@ -27,6 +27,7 @@ void iniciaTabuleiro(char tabuleiro[3][3]){
 
 
 void exibeTabuleiro(char tabuleiro[3][3]){
+    cout << "\n";
     // Imprimindo a matriz do tabuleiro 
     for(int linha = 0; linha < 3; linha++){
         for(int coluna = 0; coluna < 3; coluna++){
@@ -40,9 +41,62 @@ void exibeTabuleiro(char tabuleiro[3][3]){
 void jogo(){
     // Variáveis gerais 
     char tabuleiro[3][3];    // Tabuleiro do jogo
-
+    int linhaJogada, ColunaJogada; // Posição informada pelo jogador
+    int turnoJogador = 1;          // 1 - X, 2 - O
+    int rodada = 0;                // Quantas vezes os jogadores já jogaram
+    int estadoDeJogo = 1;
     iniciaTabuleiro(tabuleiro);    // Preenche o tabuleiro vazio
-    exibeTabuleiro(tabuleiro);     // Exibe o tabuleiro
+
+
+    while (rodada < 9 && estadoDeJogo == 1){
+        exibeTabuleiro(tabuleiro);     // Exibe o tabuleiro   
+
+        cout << "\nRodada: " << rodada;
+
+        cout << "\nDigite uma linha: ";
+        cin >> linhaJogada;
+
+        cout << "\nDigite uma coluna: ";
+        cin >> ColunaJogada;
+
+        // Posiciona os marcadores alternadamente 
+        if(turnoJogador == 1){
+            tabuleiro[linhaJogada][ColunaJogada] = 'X';  
+            turnoJogador = 2;
+        } else {
+            tabuleiro[linhaJogada][ColunaJogada] = 'O'; 
+            turnoJogador = 1;
+        }
+
+        // Verifica a vitória de um dos jogadores 
+        // Confere as linhas
+        for(int linha = 0; linha < 3; linha++){
+            if(tabuleiro[linha][0] == 'X' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
+                estadoDeJogo = 0;
+                cout << "\nJogador X venceu!";
+            } else if(tabuleiro[linha][0] == 'O' && tabuleiro[linha][0] == tabuleiro[linha][1] && tabuleiro[linha][1] == tabuleiro[linha][2]){
+                estadoDeJogo = 0;
+                cout << "\nJogador O venceu!";
+            }
+        }
+
+         // Confere as colunas
+        for(int coluna = 0; coluna < 3; coluna++){
+            if(tabuleiro[0][coluna] == 'X' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
+                estadoDeJogo = 0;
+                cout << "\nJogador X venceu!";
+            } else if(tabuleiro[0][coluna] == 'O' && tabuleiro[0][coluna] == tabuleiro[1][coluna] && tabuleiro[1][coluna] == tabuleiro[2][coluna]){
+                estadoDeJogo = 0;
+                cout << "\nJogador O venceu!";
+            }
+        }       
+        // Aumenta uma rodada 
+        rodada++;
+              
+    }
+
+    exibeTabuleiro(tabuleiro);
+    cout << "\nFim de jogo!";
 
 }
 
