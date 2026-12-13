@@ -97,9 +97,9 @@ void exibeInstrucao(){
 }
 
 
-void jogo(){
+void jogo(string nomeJogador1, string nomeJogador2, int pontuacaoJogador1, int pontuacaoJogador2){
     // Variáveis gerais 
-    string nomeJogador1, nomeJogador2, nomeJogadorAtual;
+    string nomeJogadorAtual;
     char tabuleiro[3][3];          // Tabuleiro do jogo
     int linhaJogada, ColunaJogada, posicaoJogada; // Posição informada pelo jogador
     int turnoJogador = 1;          // 1 - X, 2 - O
@@ -107,26 +107,20 @@ void jogo(){
     int estadoDeJogo = 1;
     int opcao;                     // Opção para reinicializar o jogo
     bool jogadaPermitida;  // Verifica se o jogador posicionou uma marcação no tabuleiro
-
-
+    
     iniciaTabuleiro(tabuleiro);    // Preenche o tabuleiro vazio
     
-    cout << "Digite o nome do Jogador 1: ";
-    cin >> nomeJogador1;
-
-    cout << "Digite o nome do Jogador 2: ";
-    cin >> nomeJogador2;
-
-    
-
     while (rodada < 9 && estadoDeJogo == 1){
         limpaTela();
         exibeTabuleiro(tabuleiro);     // Exibe o tabuleiro   
-        
         // Exibe qual numero corresponde as posições
-        exibeInstrucao();
-
+        
         cout << "\nRodada: " << rodada;
+        cout << "\nPontuação: " << nomeJogador1 << " - " << pontuacaoJogador1 << " x " << pontuacaoJogador2 << " " << nomeJogador2;
+        cout << "\n";
+        
+        exibeInstrucao();
+        
         jogadaPermitida = false;
 
         // Identifica os jogadores pelo nome
@@ -166,9 +160,11 @@ void jogo(){
         // Verifica se o jogo acabou
         if(confereTabuleiro(tabuleiro) == 1){
             cout << "\n" << nomeJogador1 << " venceu!";
+            pontuacaoJogador1++;
             estadoDeJogo = 0;
         } else if(confereTabuleiro(tabuleiro) == 2){
             cout << "\n" << nomeJogador2 << " venceu!";
+            pontuacaoJogador2++;
             estadoDeJogo = 0;            
         }
 
@@ -180,22 +176,25 @@ void jogo(){
     cout << " Fim de jogo.";
     cout << "\n";
     exibeTabuleiro(tabuleiro);
-    cout << "\nDeseja reiniciar o jogo? ";
-    cout << "\n1 - Sim.";
-    cout << "\n2 - Não.";
+    cout << "\nO que deseja fazer? ";
+    cout << "\n1 - Continuar jogando.";
+    cout << "\n2 - Reiniciar o jogo.";
+    cout << "\n3 - Sair.";
     cout << "\nEscolha uma opção e tecle ENTER: ";
     cin >> opcao;
 
     if(opcao == 1){
+        jogo(nomeJogador1, nomeJogador2, pontuacaoJogador1, pontuacaoJogador2); 
+    } else if(opcao == 2){
         menuInicial();
     }
-
 }
 
 
 void menuInicial(){
     // Opcção escolhida pelo usuário
     int opcao = 0;
+    string nomeJogador1, nomeJogador2;
 
     // Enquanto o jogador não digita uma opção valida o menu será mostrado novamente
     while (opcao < 1 || opcao > 3){
@@ -211,7 +210,13 @@ void menuInicial(){
         switch(opcao){
             case 1:
                 cout << "Jogo Iniciado.\n";
-                jogo();          
+                cout << "Digite o nome do Jogador 1: ";
+                cin >> nomeJogador1;
+
+                cout << "Digite o nome do Jogador 2: ";
+                cin >> nomeJogador2;
+
+                jogo(nomeJogador1, nomeJogador2, 0, 0);          
                 break;
             case 2:
                 cout << "Info do Jogo. \n";
