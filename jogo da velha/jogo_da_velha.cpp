@@ -7,6 +7,8 @@
 
 using namespace std;
 
+// Definição do cabeçalho 
+void menuInicial();
 
 void limpaTela(){
     #ifdef _WIN32
@@ -81,24 +83,43 @@ int confereTabuleiro(char tabuleiro[3][3]){
 
 void jogo(){
     // Variáveis gerais 
-    char tabuleiro[3][3];    // Tabuleiro do jogo
+    string nomeJogador1, nomeJogador2, nomeJogadorAtual;
+    char tabuleiro[3][3];          // Tabuleiro do jogo
     int linhaJogada, ColunaJogada; // Posição informada pelo jogador
     int turnoJogador = 1;          // 1 - X, 2 - O
     int rodada = 0;                // Quantas vezes os jogadores já jogaram
     int estadoDeJogo = 1;
-    iniciaTabuleiro(tabuleiro);    // Preenche o tabuleiro vazio
+    int opcao;                     // Opção para reinicializar o jogo
+    
 
+
+    iniciaTabuleiro(tabuleiro);    // Preenche o tabuleiro vazio
+    
+    cout << "Digite o nome do Jogador 1: ";
+    cin >> nomeJogador1;
+
+    cout << "Digite o nome do Jogador 2: ";
+    cin >> nomeJogador2;
 
     while (rodada < 9 && estadoDeJogo == 1){
+        limpaTela();
         exibeTabuleiro(tabuleiro);     // Exibe o tabuleiro   
-
+        
         cout << "\nRodada: " << rodada;
-
-        cout << "\nDigite uma linha: ";
+        
+        // Identifica os jogadores pelo nome
+        if(turnoJogador == 1){
+            nomeJogadorAtual = nomeJogador1;
+        } else {
+            nomeJogadorAtual = nomeJogador2;         
+        }
+        
+        cout << "\n" << nomeJogadorAtual << ", digite uma linha: ";
         cin >> linhaJogada;
 
-        cout << "\nDigite uma coluna: ";
+        cout << "\n" << nomeJogadorAtual << ", digite uma coluna: ";
         cin >> ColunaJogada;
+
 
         // Posiciona os marcadores alternadamente 
         if(turnoJogador == 1){
@@ -111,10 +132,10 @@ void jogo(){
 
         // Verifica se o jogo acabou
         if(confereTabuleiro(tabuleiro) == 1){
-            cout << "\nO jogador X venceu!";
+            cout << "\n" << nomeJogador1 << " venceu!";
             estadoDeJogo = 0;
         } else if(confereTabuleiro(tabuleiro) == 2){
-            cout << "\nO jogador O venceu!";
+            cout << "\n" << nomeJogador2 << " venceu!";
             estadoDeJogo = 0;            
         }
 
@@ -125,7 +146,15 @@ void jogo(){
     cout << " Fim de jogo.";
     cout << "\n";
     exibeTabuleiro(tabuleiro);
+    cout << "\nDeseja reiniciar o jogo? ";
+    cout << "\n1 - Sim.";
+    cout << "\n2 - Não.";
+    cout << "\nEscolha uma opção e tecle ENTER: ";
+    cin >> opcao;
 
+    if(opcao == 1){
+        menuInicial();
+    }
 
 }
 
@@ -147,7 +176,7 @@ void menuInicial(){
 
         switch(opcao){
             case 1:
-                cout << "Jogo Iniciado.\n"; 
+                cout << "Jogo Iniciado.\n";
                 jogo();          
                 break;
             case 2:
