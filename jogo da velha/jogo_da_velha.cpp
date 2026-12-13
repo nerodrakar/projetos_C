@@ -33,11 +33,17 @@ void exibeTabuleiro(char tabuleiro[3][3]){
     // Imprimindo a matriz do tabuleiro 
     for(int linha = 0; linha < 3; linha++){
         for(int coluna = 0; coluna < 3; coluna++){
-            cout << tabuleiro[linha][coluna] << " ";
+            cout << tabuleiro[linha][coluna];
+            
+            // Imprime o separador apenas depois das colunas 0 e 1
+            if(coluna < 2){
+                cout << " | ";
+            }
         }
         cout << "\n";
     }
 }
+
 
 
 // Verifica a vitória de um dos jogadores: 0 - nada aconteceu, 1 - X venceu, 2 - O venceu
@@ -81,16 +87,26 @@ int confereTabuleiro(char tabuleiro[3][3]){
     return 0;
 }
 
+
+void exibeInstrucao(){
+    cout << "\nMapa de posições:";
+    cout << "\n7 | 8 | 9";
+    cout << "\n4 | 5 | 6";
+    cout << "\n1 | 2 | 3";
+    cout << "\n";
+}
+
+
 void jogo(){
     // Variáveis gerais 
     string nomeJogador1, nomeJogador2, nomeJogadorAtual;
     char tabuleiro[3][3];          // Tabuleiro do jogo
-    int linhaJogada, ColunaJogada; // Posição informada pelo jogador
+    int linhaJogada, ColunaJogada, posicaoJogada; // Posição informada pelo jogador
     int turnoJogador = 1;          // 1 - X, 2 - O
     int rodada = 0;                // Quantas vezes os jogadores já jogaram
     int estadoDeJogo = 1;
     int opcao;                     // Opção para reinicializar o jogo
-    
+    bool jogadaPermitida;  // Verifica se o jogador posicionou uma marcação no tabuleiro
 
 
     iniciaTabuleiro(tabuleiro);    // Preenche o tabuleiro vazio
@@ -101,12 +117,18 @@ void jogo(){
     cout << "Digite o nome do Jogador 2: ";
     cin >> nomeJogador2;
 
+    
+
     while (rodada < 9 && estadoDeJogo == 1){
         limpaTela();
         exibeTabuleiro(tabuleiro);     // Exibe o tabuleiro   
         
+        // Exibe qual numero corresponde as posições
+        exibeInstrucao();
+
         cout << "\nRodada: " << rodada;
-        
+        jogadaPermitida = false;
+
         // Identifica os jogadores pelo nome
         if(turnoJogador == 1){
             nomeJogadorAtual = nomeJogador1;
@@ -114,22 +136,33 @@ void jogo(){
             nomeJogadorAtual = nomeJogador2;         
         }
         
-        cout << "\n" << nomeJogadorAtual << ", digite uma linha: ";
-        cin >> linhaJogada;
+        // Matriz de posições possiveis 
+        int posicoes[9][2] ={{2,0}, {2,1}, {2,2}, {1,0}, {1,1}, {1,2}, {0,0}, {0,1}, {0,2}};
 
-        cout << "\n" << nomeJogadorAtual << ", digite uma coluna: ";
-        cin >> ColunaJogada;
+        while (jogadaPermitida == false){
+            cout << "\n" << nomeJogadorAtual << ", digite uma posição conforme o mapa acima: ";
+            cin >> posicaoJogada;
 
+            linhaJogada = posicaoJogada[posicoes-1][0];
+            ColunaJogada = posicaoJogada[posicoes-1][1];
 
-        // Posiciona os marcadores alternadamente 
-        if(turnoJogador == 1){
-            tabuleiro[linhaJogada][ColunaJogada] = 'X';  
-            turnoJogador = 2;
-        } else {
-            tabuleiro[linhaJogada][ColunaJogada] = 'O'; 
-            turnoJogador = 1;
+            // Verificando se a linha e coluna estão vazias 
+            if(tabuleiro[linhaJogada][ColunaJogada] == '-'){
+                // O jogador conseguiu posicionar uma marcação correta
+                jogadaPermitida = true;
+
+                // Posiciona os marcadores alternadamente 
+                if(turnoJogador == 1){
+                    tabuleiro[linhaJogada][ColunaJogada] = 'X';  
+                    turnoJogador = 2;
+                } else {
+                    tabuleiro[linhaJogada][ColunaJogada] = 'O'; 
+                    turnoJogador = 1;
+                }
+            }
+
         }
-
+        
         // Verifica se o jogo acabou
         if(confereTabuleiro(tabuleiro) == 1){
             cout << "\n" << nomeJogador1 << " venceu!";
@@ -143,6 +176,7 @@ void jogo(){
         rodada++;
               
     }
+
     cout << " Fim de jogo.";
     cout << "\n";
     exibeTabuleiro(tabuleiro);
